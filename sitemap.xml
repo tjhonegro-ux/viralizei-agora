@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://viralizeiagora.com.br/#/</loc><lastmod>2026-12-08</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
-  <url><loc>https://viralizeiagora.com.br/#/ultimas</loc><lastmod>2026-12-08</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://viralizeiagora.com.br/#/</loc><lastmod>2026-12-09</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>https://viralizeiagora.com.br/#/ultimas</loc><lastmod>2026-12-09</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
   <url><loc>https://viralizeiagora.com.br/#/editoria/coroata</loc><lastmod>2026-12-07</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://viralizeiagora.com.br/#/editoria/maranhao</loc><lastmod>2026-12-08</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://viralizeiagora.com.br/#/editoria/politica</loc><lastmod>2026-12-08</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://viralizeiagora.com.br/#/editoria/policia</loc><lastmod>2026-12-08</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://viralizeiagora.com.br/#/editoria/brasil</loc><lastmod>2026-12-07</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://viralizeiagora.com.br/#/editoria/brasil</loc><lastmod>2026-12-09</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://viralizeiagora.com.br/#/pagina/quem-somos</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://viralizeiagora.com.br/#/pagina/correcoes</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://viralizeiagora.com.br/#/pagina/anuncie</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
@@ -14,6 +14,12 @@
   <url><loc>https://viralizeiagora.com.br/#/pagina/termos</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://viralizeiagora.com.br/#/pagina/expediente</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://viralizeiagora.com.br/#/pagina/fale-conosco</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url>
+  <loc>https://viralizeiagora.com.br/#/materia/robo-soldado-norinco-airshow-china</loc>
+  <lastmod>2026-12-09</lastmod>
+  <changefreq>daily</changefreq>
+  <priority>0.7</priority>
+</url>
   <url>
   <loc>https://viralizeiagora.com.br/#/materia/mpt-resgata-52-trabalhadores-escravidao-maranhao</loc>
   <lastmod>2026-12-08</lastmod>
