@@ -621,6 +621,48 @@
       .drawer a { border-bottom: 1px solid var(--line); }
       .drawer a:hover { color: #8a6d00; }
       .hero { margin-top: 14px; }
+    
+      /* ---------- P1 repaginação clara (2026-12-25): títulos e selos, só CSS ---------- */
+      .hero-main h1, .card h3, .page-head h1 {
+        font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-weight: 800; text-transform: none; letter-spacing: -.015em; color: var(--ink);
+      }
+      .hero-main h1 { font-size: clamp(1.85rem, 4.6vw, 2.6rem); line-height: 1.12; }
+      .card h3 { font-size: 1.12rem; line-height: 1.28; }
+      .page-head h1 { font-size: clamp(1.8rem, 4.6vw, 2.45rem); line-height: 1.12; }
+      .sub-card h3, .lidas-list .lidas-title, .ultimas-list .u-title { letter-spacing: -.01em; color: var(--ink); }
+      .hero-main h1 a:hover, .card h3 a:hover,
+      .lidas-list .lidas-title:hover, .ultimas-list a:hover .u-title {
+        color: var(--ink); text-decoration: underline;
+        text-decoration-color: var(--yellow); text-decoration-thickness: 3px; text-underline-offset: 4px;
+      }
+      .section-head { border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+      .section-head h2, .bombando h2 {
+        font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-weight: 800; font-size: 1.32rem; letter-spacing: .015em; color: var(--ink);
+      }
+      .section-head h2::before { width: 5px; height: 22px; background: var(--yellow); border-radius: 2px; }
+      .section-head .ver-todas { color: var(--ink); letter-spacing: .04em; }
+      .section-head .ver-todas:hover { text-decoration: underline; text-decoration-color: var(--yellow); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+      .video-band .section-head { border-bottom: 1px solid rgba(255,255,255,.22); }
+      .video-band .section-head h2 { background: none; color: #ffffff; -webkit-text-fill-color: #ffffff; }
+      .video-band .section-head .ver-todas { color: #ffffff; }
+      .bombando h2 .flame { color: #8a6d00; }
+      .lidas-num { font-family: "Archivo", system-ui, sans-serif; font-weight: 800; font-size: 1.7rem; color: #8a6d00; }
+      .ultimas-list .hora { font-family: "Archivo", system-ui, sans-serif; font-weight: 700; font-size: .92rem; color: var(--muted); }
+      .ultimas-list .u-cat { color: #8a6d00; letter-spacing: .1em; }
+      .tag, .tag.cat-coroata, .tag.cat-politica, .tag.cat-policia,
+      .tag.cat-maranhao, .tag.cat-brasil, .tag.navy, .tag.orange {
+        background: transparent; color: #6b5600; border-left: 3px solid var(--yellow);
+        border-radius: 0; padding: 2px 0 2px 8px; letter-spacing: .1em;
+      }
+      .badge-urgente { border-radius: 999px; letter-spacing: .1em; }
+      .sub-card .sq { background: var(--yellow); }
+      @media (max-width: 640px) {
+        .hero-main h1 { font-size: clamp(1.65rem, 7.2vw, 2rem); }
+        .card h3 { font-size: 1.05rem; }
+        .section-head h2, .bombando h2 { font-size: 1.18rem; }
+      }
     </style>
   </head>
   <body>
