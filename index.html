@@ -757,7 +757,115 @@
         .leia-thumb { width: 84px; height: 64px; }
         .sidebar .bombando { position: static; }
       }
-</style>
+
+      /* ---------- P4 repaginação clara (2026-12-25): mobile fino, só CSS ---------- */
+      @media (max-width: 899px) {
+        html, body { overflow-x: clip; }
+        img, iframe, video { max-width: 100%; }
+        .sticky-row { flex-wrap: wrap; row-gap: 0; }
+        .mainnav {
+          display: flex; order: 3; flex: 1 1 100%; margin: 0 -14px; padding: 0 14px;
+          overflow-x: auto; overflow-y: hidden; scrollbar-width: none;
+          -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
+          border-top: 1px solid var(--line);
+        }
+        .mainnav::-webkit-scrollbar { display: none; }
+        .mainnav a { flex: 0 0 auto; white-space: nowrap; min-height: 44px; padding: 6px 11px; font-size: .9rem; }
+        .mainnav a:first-child { padding-left: 2px; }
+      }
+      @media (max-width: 640px) {
+        .wrap { padding-left: 14px; padding-right: 14px; }
+        .masthead-grid { gap: 10px; padding-top: 7px; padding-bottom: 7px; }
+        .brand-left img { height: 44px; }
+        .brand-letreiro { font-size: .66rem; letter-spacing: .14em; line-height: 1.4; }
+        .sticky-row { min-height: 48px; }
+        .sticky-row .icon-btn { min-width: 48px; min-height: 48px; }
+        .searchbar .wrap { padding-top: 10px; padding-bottom: 12px; }
+        .searchbar form { gap: 8px; }
+        .searchbar input { min-width: 0; min-height: 50px; font-size: 16px; padding: 10px 14px; }
+        .searchbar button[type="submit"] { min-height: 50px; padding: 10px 18px; flex-shrink: 0; }
+        .drawer { width: min(340px, 88vw); padding: 16px; }
+        .drawer a { min-height: 48px; padding: 13px 6px; display: flex; align-items: center; }
+        .drawer .icon-btn { min-width: 48px; min-height: 48px; }
+        .hero { margin-top: 12px; }
+        .hero-main { gap: 12px; }
+        .hero-main .hero-body { padding: 2px 16px 18px; }
+        .hero-main h1 { font-size: clamp(1.6rem, 7vw, 1.95rem); line-height: 1.14; margin: 10px 0 8px; overflow-wrap: break-word; }
+        .hero-main .linha-fina { font-size: 1rem; line-height: 1.5; }
+        .hero-subs { gap: 12px; margin-top: 14px; }
+        .sub-card { padding: 12px; gap: 12px; }
+        .sub-thumb { width: 88px; height: 66px; }
+        .sub-card h3 { font-size: .99rem; line-height: 1.32; overflow-wrap: break-word; }
+        .section { margin: 28px 0; }
+        .section-head { flex-wrap: wrap; gap: 4px 12px; margin-bottom: 14px; }
+        .section-head .ver-todas { min-height: 44px; padding: 8px 2px; }
+        .cards, .cards.cols-3, .cards.cols-4 { grid-template-columns: 1fr; gap: 14px; }
+        .card .card-img { aspect-ratio: 16 / 10; }
+        .card .card-body { padding: 14px 16px 16px; }
+        .card h3 { overflow-wrap: break-word; }
+        .home-duo { gap: 22px; }
+        .home-duo .bombando { position: static; }
+        .bombando, .brasil-band, .video-band { padding: 16px 14px; }
+        .ultimas-list a { padding: 13px 2px; gap: 12px; min-height: 64px; }
+        .ultimas-list .u-thumb { width: 76px; height: 57px; }
+        .ultimas-list .u-title { font-size: .98rem; line-height: 1.35; overflow-wrap: break-word; }
+        .lidas-list a { padding: 13px 2px; gap: 12px; min-height: 64px; }
+        .lidas-num { width: 34px; font-size: 1.55rem; }
+        .lidas-list .thumb { width: 70px; height: 54px; }
+        .lidas-list .lidas-title { font-size: .97rem; overflow-wrap: break-word; }
+        .video-grid { gap: 10px; }
+        .video-band .video-facade { aspect-ratio: 3 / 4; }
+        .video-band .v-caption { font-size: .8rem; line-height: 1.28; padding: 34px 12px 12px; }
+        .video-band .v-caption small { font-size: .7rem; }
+        .video-band .play > span { width: 48px; height: 48px; }
+        .video-player iframe.ig-frame { height: min(640px, 78dvh); }
+        .btn-more { min-height: 50px; padding: 12px 26px; }
+        .cta-band { padding: 20px 16px; }
+        .cta-grid { gap: 18px; }
+        .news-form .row { flex-direction: column; gap: 10px; }
+        .news-form input { flex: none; width: 100%; min-height: 54px; font-size: 16px; }
+        .news-form button { width: 100%; min-height: 54px; }
+        .btn-wa-big { width: 100%; justify-content: center; min-height: 54px; }
+        .breadcrumb { margin: 14px 0 8px; gap: 4px 6px; }
+        .breadcrumb a { min-height: 40px; padding: 6px 4px; }
+        .article h1 { font-size: clamp(1.62rem, 7vw, 1.98rem); line-height: 1.15; overflow-wrap: break-word; }
+        .article .linha-fina { font-size: 1.05rem; line-height: 1.52; }
+        .byline { gap: 6px 14px; padding: 12px 0; }
+        .font-controls { display: inline-flex; gap: 8px; }
+        .font-controls button { min-width: 46px; min-height: 46px; }
+        .article figure img { border-radius: 10px; }
+        .article figure img.portrait { max-height: 72dvh; }
+        .article .body-text { line-height: 1.72; overflow-wrap: break-word; }
+        .article .body-text a, .fonte-line a { overflow-wrap: anywhere; }
+        .share-row { gap: 10px; }
+        .btn-share, .btn-ig { flex: 1 1 150px; justify-content: center; min-height: 54px; padding: 13px 18px; }
+        .wa-box { padding: 16px; }
+        .wa-box .btn-wa-big { width: 100%; }
+        .tags-row a { min-height: 44px; padding: 10px 15px; }
+        .leia-tambem { padding: 16px 14px; }
+        .leia-thumb { width: 88px; height: 66px; }
+        .leia-title { font-size: .98rem; overflow-wrap: break-word; }
+        .ad-slot { max-width: 100%; overflow: hidden; }
+        footer { margin-top: 36px; }
+        footer .wrap { padding-top: 28px; padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+        .footer-grid { gap: 24px; }
+        footer img.logo { width: 142px; }
+        footer ul a { min-height: 44px; padding: 10px 0; }
+        .footer-social a { width: 48px; height: 48px; }
+        .footer-cookies { min-height: 44px; padding: 10px 0; }
+        .cookie-inner { padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+        .cookie-btn { min-height: 46px; padding: 10px 16px; font-size: .88rem; }
+      }
+      @media (max-width: 400px) {
+        .brand-left img { height: 40px; }
+        .brand-letreiro { font-size: .6rem; letter-spacing: .11em; }
+        .sub-thumb, .leia-thumb { width: 80px; height: 60px; }
+        .ultimas-list .u-thumb { width: 68px; height: 52px; }
+        .lidas-list .thumb { width: 64px; height: 50px; }
+        .video-band .v-caption { font-size: .74rem; }
+        .searchbar button[type="submit"] { padding: 10px 14px; }
+      }
+    </style>
   </head>
   <body>
     <!-- Masthead horizontal: logo à esquerda e letreiro "Maranhão e Brasil" à direita -->
