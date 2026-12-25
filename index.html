@@ -663,6 +663,59 @@
         .card h3 { font-size: 1.05rem; }
         .section-head h2, .bombando h2 { font-size: 1.18rem; }
       }
+    
+      /* ---------- P2 repaginação clara (2026-12-25): home por blocos ---------- */
+      .section { margin: 40px 0; }
+      .hero { margin-top: 18px; }
+      .hero-main { border-radius: 14px; }
+      .sub-card { border-radius: 12px; padding: 12px; align-items: flex-start; }
+      .sub-card:hover { border-color: var(--yellow); box-shadow: var(--shadow); }
+      .sub-thumb { width: 96px; height: 72px; object-fit: cover; object-position: top center; border-radius: 8px; flex-shrink: 0; background: var(--surface-2); }
+      .sub-credit, .card-credit { display: block; font-size: .72rem; color: var(--muted); margin-top: 6px; line-height: 1.35; }
+      .card { border-radius: 12px; }
+      .card .card-body { padding: 16px 18px 18px; }
+      .home-duo { display: grid; gap: 28px; align-items: start; }
+      @media (min-width: 1000px) { .home-duo { grid-template-columns: 1.35fr 1fr; } }
+      .bombando { background: #ffffff; border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+      .home-duo .bombando { position: sticky; top: 72px; }
+      .home-duo .lidas-list { display: block; }
+      .home-duo .lidas-list li:nth-child(2) { border-top: 1px solid var(--line); }
+      .ultimas-list a { align-items: center; padding: 12px 2px; }
+      .ultimas-list .u-thumb { width: 84px; height: 60px; object-fit: cover; object-position: top center; border-radius: 8px; flex-shrink: 0; background: var(--surface-2); }
+      .ultimas-list .u-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+      .ultimas-list .hora { min-width: 0; }
+      .brasil-band { background: #ffffff; border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+      .video-band { background: #ffffff; color: var(--ink); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+      .video-band::before { display: none; }
+      .video-band .section-head { border-bottom: 1px solid var(--line); }
+      .video-band .section-head h2 { color: var(--ink); -webkit-text-fill-color: var(--ink); }
+      .video-band .video-fallback { color: var(--muted); }
+      .video-band .video-fallback a { color: var(--ink); }
+      .video-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      @media (min-width: 820px) { .video-grid { grid-template-columns: repeat(2, 1fr); max-width: 760px; } }
+      .video-band .video-facade { aspect-ratio: 4 / 5; border-radius: 12px; }
+      .video-band .video-player { border-radius: 12px; }
+      .cta-band { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); border-radius: 14px; }
+      .cta-band h2 { font-family: "Archivo", system-ui, sans-serif; font-weight: 800; text-transform: none; font-size: 1.45rem; }
+      .cta-band p { color: var(--ink-soft); }
+      .cta-band .news-form .hint { color: var(--muted); }
+      .cta-band .news-form input { border: 1px solid var(--line); }
+      .cta-band .news-form button { background: #1e1e1e; color: var(--yellow); }
+      .cta-band .form-msg { background: #ffffff; border: 1px solid var(--line); }
+      footer { background: #f5f4f0; color: #333333; border-top: 1px solid var(--line); }
+      footer h3 { color: #1e1e1e; }
+      footer img.logo { background: #050505; border-radius: 10px; padding: 6px 12px; }
+      footer ul a:hover { color: #1e1e1e; text-decoration: underline; text-decoration-color: var(--yellow); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+      .footer-social a { border-color: var(--line); background: #ffffff; }
+      .footer-social a:hover { border-color: var(--yellow); color: #1e1e1e; }
+      .footer-bottom { border-top: 1px solid var(--line); color: var(--muted); }
+      .footer-cookies { color: var(--muted); }
+      @media (max-width: 640px) {
+        .section { margin: 30px 0; }
+        .sub-thumb { width: 84px; height: 64px; }
+        .ultimas-list .u-thumb { width: 72px; height: 54px; }
+        .video-band, .brasil-band, .bombando { padding: 16px; }
+      }
     </style>
   </head>
   <body>
@@ -2812,8 +2865,8 @@
           '<div class="card-body">' +
             tagHTML(a) +
             '<h3><a href="' + articleUrl(a) + '">' + esc(a.titulo) + '</a></h3>' +
-            '<p>' + esc(a.linhaFina) + '</p>' +
-            metaLine(a) +
+            '<p>' + esc(a.linhaFina) + '</p>' + metaLine(a) +
+            (a.credito ? '<span class="card-credit">' + esc(a.credito) + '</span>' : '') +
           '</div></article>';
       }
       function lidasHTML() {
@@ -2830,9 +2883,10 @@
       function ultimasHTML(list, limit) {
         var items = list.slice(0, limit || list.length).map(function (a) {
           return '<li><a href="' + articleUrl(a) + '">' +
-            '<span class="hora">' + esc(a.horaCurta) + '</span>' +
-            '<span class="u-title">' + esc(a.titulo) + '</span>' +
-            '<span class="u-cat">' + esc(a.editoria) + '</span></a></li>';
+            '<img class="u-thumb" src="' + a.foto + '" alt="" loading="lazy" />' +
+            '<span class="u-main"><span class="u-title">' + esc(a.titulo) + '</span>' +
+            '<span><span class="hora">' + esc(a.dataCurta) + ' · ' + esc(a.horaCurta) + '</span> ' +
+            '<span class="u-cat">' + esc(a.editoria) + '</span></span></span></a></li>';
         }).join("");
         return '<ul class="ultimas-list">' + items + '</ul>';
       }
@@ -2905,11 +2959,23 @@
       function renderHome() {
         var hero = ARTICLES[0];
         var subs = [byId("thaymara-amorim-eleita-nova-olinda"), byId("adolescente-mata-mae-codo"), byId("caminhonete-casa-ex-trizidela")];
-        var brasil = ARTICLES.filter(function (a) { return inEditoria(a, "brasil"); });
-        var coroata = ARTICLES.filter(function (a) { return inEditoria(a, "coroata"); });
-        var policia = ARTICLES.filter(function (a) { return inEditoria(a, "policia"); }).slice(0, 5);
-        var politica = ARTICLES.filter(function (a) { return inEditoria(a, "politica"); });
-        var maranhao = ARTICLES.filter(function (a) { return inEditoria(a, "maranhao"); }).slice(0, 3);
+        var usados = {};
+        usados[hero.id] = true;
+        subs.forEach(function (a) { if (a) usados[a.id] = true; });
+        ARTICLES.slice(1, 7).forEach(function (a) { usados[a.id] = true; });
+        function pegar(list, n) {
+          var out = [];
+          list.forEach(function (a) {
+            if (out.length < n && a && !usados[a.id]) { usados[a.id] = true; out.push(a); }
+          });
+          return out;
+        }
+        var utilidade = pegar(["salario-minimo-1743-2027", "mei-das-atrasado-perdao-lei-238", "pix-mei-5-mil-orcamento-2027", "escala-5x2-comeca-hoje-jornada-42h"].map(byId), 3);
+        var coroata = pegar(ARTICLES.filter(function (a) { return inEditoria(a, "coroata"); }), 3);
+        var maranhao = pegar(ARTICLES.filter(function (a) { return inEditoria(a, "maranhao"); }), 3);
+        var policia = pegar(ARTICLES.filter(function (a) { return inEditoria(a, "policia"); }), 3);
+        var politica = pegar(ARTICLES.filter(function (a) { return inEditoria(a, "politica"); }), 3);
+        var brasil = pegar(ARTICLES.filter(function (a) { return inEditoria(a, "brasil"); }), 4);
         var bras = byId("lojao-do-bras-inauguracao-coroata");
         var triz = byId("caminhonete-casa-ex-trizidela");
 
@@ -2925,33 +2991,34 @@
           '<p class="hero-credit">' + esc(hero.credito) + '</p>' +
           '</div></article>';
         html += '<div class="hero-subs">' + subs.map(function (a) {
-          return '<a class="sub-card" href="' + articleUrl(a) + '"><span class="sq"></span><span>' +
+          return '<a class="sub-card" href="' + articleUrl(a) + '">' +
+            '<img class="sub-thumb" src="' + a.foto + '" alt="" loading="lazy" /><span>' +
             tagHTML(a) +
-            '<h3>' + esc(a.titulo) + '</h3>' + metaLine(a) + '</span></a>';
+            '<h3>' + esc(a.titulo) + '</h3>' + metaLine(a) +
+            (a.credito ? '<span class="sub-credit">' + esc(a.credito) + '</span>' : '') + '</span></a>';
         }).join("") + '</div></section>';
 
         /* PUBLICIDADE — leaderboard abaixo do destaque */
         html += adLeaderboardHTML();
 
-        /* VIRALIZOU NO BRASIL */
-        html += '<section class="section"><div class="brasil-band">' + sectionHead("Viralizou no Brasil", "#/editoria/brasil") +
-          '<div class="cards cols-4">' + brasil.map(cardHTML).join("") + '</div></div></section>';
-
-        /* MAIS LIDAS */
-        html += '<section class="section">' + lidasHTML() + '</section>';
-
-        /* ÚLTIMAS */
-        html += '<section class="section">' + sectionHead("Últimas notícias", "#/ultimas") +
-          ultimasHTML(ARTICLES, ARTICLES.length) +
-          '<a class="btn-more" href="#/ultimas">Ver todas as notícias</a></section>';
+        /* ÚLTIMAS CURTA + TÁ BOMBANDO */
+        html += '<section class="section"><div class="home-duo"><div>' +
+          sectionHead("Últimas notícias", "#/ultimas") +
+          ultimasHTML(ARTICLES.slice(1), 6) +
+          '<a class="btn-more" href="#/ultimas">Ver todas as notícias</a></div>' +
+          lidasHTML() + '</div></section>';
 
         /* COROATÁ */
-        html += '<section class="section">' + sectionHead("Coroatá", "#/editoria/coroata") +
-          '<div class="cards cols-3">' + coroata.map(cardHTML).join("") + '</div></section>';
+        if (coroata.length) {
+          html += '<section class="section">' + sectionHead("Coroatá", "#/editoria/coroata") +
+            '<div class="cards cols-3">' + coroata.map(cardHTML).join("") + '</div></section>';
+        }
 
-        /* POLÍCIA */
-        html += '<section class="section">' + sectionHead("Polícia", "#/editoria/policia") +
-          '<div class="cards cols-3">' + policia.map(cardHTML).join("") + '</div></section>';
+        /* MARANHÃO */
+        if (maranhao.length) {
+          html += '<section class="section">' + sectionHead("Maranhão", "#/editoria/maranhao") +
+            '<div class="cards cols-3">' + maranhao.map(cardHTML).join("") + '</div></section>';
+        }
 
         /* PUBLICIDADE — retângulo entre os blocos */
         html += adRectHTML();
@@ -2963,13 +3030,29 @@
           '<div>' + videoPlayerHTML(triz, "Homem invade casa da ex com caminhonete na Trizidela", "Toque para assistir aqui no site — Vídeo: @fofoquei_coroata") + '</div>' +
           '</div></div></section>';
 
-        /* POLÍTICA */
-        html += '<section class="section">' + sectionHead("Política", "#/editoria/politica") +
-          '<div class="cards">' + politica.map(cardHTML).join("") + '</div></section>';
+        /* UTILIDADE PÚBLICA — só conteúdo real já publicado */
+        if (utilidade.length) {
+          html += '<section class="section">' + sectionHead("Utilidade pública", "") +
+            '<div class="cards cols-3">' + utilidade.map(cardHTML).join("") + '</div></section>';
+        }
 
-        /* MARANHÃO */
-        html += '<section class="section">' + sectionHead("Maranhão", "#/editoria/maranhao") +
-          '<div class="cards cols-3">' + maranhao.map(cardHTML).join("") + '</div></section>';
+        /* POLÍCIA */
+        if (policia.length) {
+          html += '<section class="section">' + sectionHead("Polícia", "#/editoria/policia") +
+            '<div class="cards cols-3">' + policia.map(cardHTML).join("") + '</div></section>';
+        }
+
+        /* POLÍTICA */
+        if (politica.length) {
+          html += '<section class="section">' + sectionHead("Política", "#/editoria/politica") +
+            '<div class="cards cols-3">' + politica.map(cardHTML).join("") + '</div></section>';
+        }
+
+        /* VIRALIZOU NO BRASIL */
+        if (brasil.length) {
+          html += '<section class="section"><div class="brasil-band">' + sectionHead("Viralizou no Brasil", "#/editoria/brasil") +
+            '<div class="cards cols-4">' + brasil.map(cardHTML).join("") + '</div></div></section>';
+        }
 
         /* SIGA NO INSTAGRAM */
         html += ctaBandHTML();
