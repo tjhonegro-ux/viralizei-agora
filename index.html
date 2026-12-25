@@ -720,7 +720,44 @@
         .ultimas-list .u-thumb { width: 72px; height: 54px; }
         .video-band, .brasil-band, .bombando { padding: 16px; }
       }
-    </style>
+    
+      /* ---------- P3 repaginação clara (2026-12-25): matéria sem banner antes do título ---------- */
+      .breadcrumb { margin: 18px 0 10px; }
+      .breadcrumb a:hover { color: var(--ink); text-decoration: underline; text-decoration-color: var(--yellow); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+      .article h1 { font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif; font-weight: 800; text-transform: none; letter-spacing: -.015em; line-height: 1.12; font-size: clamp(1.85rem, 4.6vw, 2.6rem); color: var(--ink); margin: 10px 0 12px; }
+      .article .linha-fina { font-size: 1.16rem; line-height: 1.5; color: var(--ink-soft); }
+      .byline { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+      .font-controls button:hover, .font-controls button:focus-visible { border-color: var(--yellow); background: #fffbe6; }
+      .article figure img { border-radius: 12px; }
+      .article figcaption .credit { color: var(--ink-soft); }
+      .resumo { background: #ffffff; border-radius: 12px; }
+      .resumo summary .sq { background: var(--yellow); }
+      .article .body-text { line-height: 1.68; color: #2b2b2b; }
+      .article .body-text h2 { font-family: "Archivo", system-ui, sans-serif; font-weight: 800; text-transform: none; letter-spacing: -.01em; font-size: 1.32rem; }
+      .article .body-text a { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-color: var(--yellow); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+      .leia-tambem { border: 1px solid var(--line); border-top: 4px solid var(--yellow); background: #ffffff; border-radius: 12px; padding: 18px; }
+      .leia-tambem h3 { color: #6b5600; letter-spacing: .1em; }
+      .leia-tambem ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+      .leia-tambem li { margin: 0; }
+      .leia-tambem li a { display: flex; gap: 14px; align-items: flex-start; }
+      .leia-thumb { width: 104px; height: 76px; object-fit: cover; object-position: top center; border-radius: 9px; flex-shrink: 0; background: var(--surface-2); }
+      .leia-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+      .leia-title { font-weight: 800; line-height: 1.32; color: var(--ink); }
+      .leia-tambem a:hover .leia-title { text-decoration: underline; text-decoration-color: var(--yellow); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+      .leia-credit { font-size: .72rem; font-weight: 600; color: var(--muted); line-height: 1.35; }
+      .update-block { border: 1px solid var(--line); border-top: 4px solid var(--yellow); background: #fffbe6; border-radius: 12px; }
+      .wa-box { background: #ffffff; border-radius: 12px; }
+      .tags-row a:hover, .tags-row a:focus-visible { border-color: var(--yellow); background: #fffbe6; color: var(--ink); }
+      .share-row { border-top: 1px solid var(--line); padding-top: 20px; }
+      .fonte-line { color: var(--muted); font-size: .9rem; line-height: 1.55; }
+      .fonte-line a { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-color: var(--yellow); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+      .sidebar .bombando { position: sticky; top: 72px; }
+      @media (max-width: 640px) {
+        .article h1 { font-size: clamp(1.7rem, 7.4vw, 2.05rem); }
+        .leia-thumb { width: 84px; height: 64px; }
+        .sidebar .bombando { position: static; }
+      }
+</style>
   </head>
   <body>
     <!-- Masthead horizontal: logo à esquerda e letreiro "Maranhão e Brasil" à direita -->
@@ -3118,7 +3155,9 @@
           if (!insertedLeia && pCount === 0 && a.corpo.length > 1) {
             bodyHTML += '<aside class="leia-tambem"><h3>Leia também</h3><ol>' +
               related.slice(0, 3).map(function (r) {
-                return '<li><a href="' + articleUrl(r) + '">' + esc(r.titulo) + '</a></li>';
+                return '<li><a href="' + articleUrl(r) + '"><img class="leia-thumb" src="' + r.foto + '" alt="" loading="lazy" />' +
+                  '<span class="leia-main"><span class="leia-title">' + esc(r.titulo) + '</span>' +
+                  (r.credito ? '<span class="leia-credit">' + esc(r.credito) + '</span>' : '') + '</span></a></li>';
               }).join("") + '</ol></aside>';
             insertedLeia = true;
           }
@@ -3144,7 +3183,6 @@
 
         var html = '<div class="wrap">' +
           '<nav class="breadcrumb" aria-label="Você está aqui"><a href="#/">Início</a> <span>›</span> <a href="#/editoria/' + a.editoriaSlug + '">' + esc(a.editoria) + '</a> <span>›</span> <span>' + esc(a.cidade) + '</span></nav>' +
-          adLeaderboardHTML() +
           '<div class="article-grid"><article class="article">' +
             tagHTML(a) +
             '<h1>' + esc(a.titulo) + '</h1>' +
