@@ -699,6 +699,10 @@
       .cta-band h2 { font-family: "Archivo", system-ui, sans-serif; font-weight: 800; text-transform: none; font-size: 1.45rem; }
       .cta-band p { color: var(--ink-soft); }
       .cta-band .news-form .hint { color: var(--muted); }
+      /* P2.1: link de privacidade legível no boletim claro */
+      .cta-band .news-form .hint a { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-color: var(--yellow); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+      .cta-band .news-form .hint a:hover, .cta-band .news-form .hint a:focus-visible { color: #000000; background: var(--yellow); }
+      @media (max-width: 640px) { .video-band .v-caption { font-size: .72rem; line-height: 1.2; } .video-band .v-caption small { font-size: .62rem; } .video-band .play > span { width: 42px; height: 42px; } }
       .cta-band .news-form input { border: 1px solid var(--line); }
       .cta-band .news-form button { background: #1e1e1e; color: var(--yellow); }
       .cta-band .form-msg { background: #ffffff; border: 1px solid var(--line); }
@@ -2869,9 +2873,15 @@
             (a.credito ? '<span class="card-credit">' + esc(a.credito) + '</span>' : '') +
           '</div></article>';
       }
-      function lidasHTML() {
-        var items = MAIS_LIDAS.map(function (id, i) {
+      function lidasHTML(excluir) {
+        var vistos = {};
+        var lista = [];
+        MAIS_LIDAS.forEach(function (id) {
           var a = byId(id);
+          if (a && !vistos[a.id] && !(excluir && excluir[a.id])) { vistos[a.id] = true; lista.push(a); }
+        });
+        if (!lista.length) lista = MAIS_LIDAS.map(byId).filter(Boolean);
+        var items = lista.map(function (a, i) {
           return '<li><a href="' + articleUrl(a) + '">' +
             '<span class="lidas-num">' + (i + 1) + '</span>' +
             '<img class="thumb" src="' + a.foto + '" alt="" loading="lazy" />' +
@@ -2971,13 +2981,32 @@
           return out;
         }
         var utilidade = pegar(["salario-minimo-1743-2027", "mei-das-atrasado-perdao-lei-238", "pix-mei-5-mil-orcamento-2027", "escala-5x2-comeca-hoje-jornada-42h"].map(byId), 3);
+        /* P2.1: Tá bombando não repete manchete, relacionadas nem Últimas */
+        var bombandoExcluir = {};
+        Object.keys(usados).forEach(function (id) { bombandoExcluir[id] = true; });
+        MAIS_LIDAS.forEach(function (id) { if (!bombandoExcluir[id]) usados[id] = true; });
         var coroata = pegar(ARTICLES.filter(function (a) { return inEditoria(a, "coroata"); }), 3);
+        /* P2.1: Vídeo pega matéria real com vídeo ainda não exibida na home,
+           preferência Coroatá, Maranhão, Polícia, Política e Brasil */
+        var videoCandidatos = ARTICLES.filter(function (a) { return a.video && !usados[a.id]; });
+        function videoPeso(a) {
+          if (inEditoria(a, "coroata")) return 0;
+          if (inEditoria(a, "maranhao")) return 1;
+          if (inEditoria(a, "policia")) return 2;
+          if (inEditoria(a, "politica")) return 3;
+          return 4;
+        }
+        videoCandidatos.sort(function (a, b) { return videoPeso(a) - videoPeso(b); });
+        var videos = pegar(videoCandidatos, 2);
+        if (videos.length < 2) {
+          [byId("lojao-do-bras-inauguracao-coroata"), byId("caminhonete-casa-ex-trizidela")].forEach(function (a) {
+            if (a && videos.length < 2 && videos.indexOf(a) === -1) videos.push(a);
+          });
+        }
         var maranhao = pegar(ARTICLES.filter(function (a) { return inEditoria(a, "maranhao"); }), 3);
         var policia = pegar(ARTICLES.filter(function (a) { return inEditoria(a, "policia"); }), 3);
         var politica = pegar(ARTICLES.filter(function (a) { return inEditoria(a, "politica"); }), 3);
         var brasil = pegar(ARTICLES.filter(function (a) { return inEditoria(a, "brasil"); }), 4);
-        var bras = byId("lojao-do-bras-inauguracao-coroata");
-        var triz = byId("caminhonete-casa-ex-trizidela");
 
         var html = '<div class="wrap">';
 
@@ -3006,7 +3035,7 @@
           sectionHead("Últimas notícias", "#/ultimas") +
           ultimasHTML(ARTICLES.slice(1), 6) +
           '<a class="btn-more" href="#/ultimas">Ver todas as notícias</a></div>' +
-          lidasHTML() + '</div></section>';
+          lidasHTML(bombandoExcluir) + '</div></section>';
 
         /* COROATÁ */
         if (coroata.length) {
@@ -3024,11 +3053,14 @@
         html += adRectHTML();
 
         /* VÍDEO — toca dentro do site, hospedado no Instagram */
-        html += '<section class="section"><div class="video-band">' + sectionHead("Vídeo", "") +
-          '<div class="video-grid">' +
-          '<div>' + videoPlayerHTML(bras, "Inauguração do Lojão do Brás em Coroatá", "Toque para assistir aqui no site — Vídeo: @dandara_georgia") + '</div>' +
-          '<div>' + videoPlayerHTML(triz, "Homem invade casa da ex com caminhonete na Trizidela", "Toque para assistir aqui no site — Vídeo: @fofoquei_coroata") + '</div>' +
-          '</div></div></section>';
+        if (videos.length) {
+          html += '<section class="section"><div class="video-band">' + sectionHead("Vídeo", "") +
+            '<div class="video-grid">' +
+            videos.map(function (a) {
+              return '<div>' + videoPlayerHTML(a, a.titulo, "Toque para assistir aqui no site" + (a.credito ? " — " + a.credito : "")) + '</div>';
+            }).join("") +
+            '</div></div></section>';
+        }
 
         /* UTILIDADE PÚBLICA — só conteúdo real já publicado */
         if (utilidade.length) {
